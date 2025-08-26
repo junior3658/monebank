@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneBank — Comprendre l’économie monétaire  bancaire</title>
+  <meta name="description" content="Site pédagogique sur l’économie monétaire et bancaire : concepts clés, politique monétaire, système bancaire, marchés financiers et paiements.">
+  <style>
+    /* ---------- Design system (CSS variables) ---------- */
+    :root {
+      --bg: #f8fafc;         /* slate-50 */
+      --surface: #ffffff;    /* white */
+      --muted: #e2e8f0;      /* slate-200 */
+      --line: #e5e7eb;       /* gray-200 */
+      --text: #201515;       /* slate-900 */
+      --text-muted: #475569; /* slate-600 */
+      --accent: #2563eb;     /* blue-600 */
+      --accent-2: #0891b2;   /* cyan-600 */
+      --radius: 1.25rem;     /* 20px */
+      --shadow: 0 10px 25px rgba(2, 6, 23, 0.08);
+    }
+
+    /* Dark theme when the toggle is checked */
+    #theme-toggle:checked ~ .page {
+      --bg: #0b1220;
+      --surface: #0f172a;
+      --muted: #1f2a44;
+      --line: #243248;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #22d3ee;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.6);
+    }
+
+    /* ---------- Global ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { width: min(1120px, 92vw); margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+
+    .pill { display: inline-block; padding: .35rem .75rem; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; font-weight: 600; letter-spacing: .2px; }
+
+    /* ---------- Accessibility ---------- */
+    .skip { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip:focus { left: 1rem; top: 1rem; width: auto; height: auto; padding: .5rem .75rem; background: var(--surface); border: 2px solid var(--accent); border-radius: .5rem; }
+
+    /* ---------- Topbar & theme toggle ---------- */
+    .topwrap { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in hsl, var(--bg) 85%, white 15%);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: .2px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: white; font-weight: 900; box-shadow: var(--shadow); }
+
+    .navlinks { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .navlinks a { padding: .45rem .7rem; border-radius: .6rem; color: var(--text-muted); border: 1px solid transparent; }
+    .navlinks a:hover { color: var(--text); border-color: var(--line); background: var(--surface); }
+
+    .toggle {
+      display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--text-muted);
+      border: 1px solid var(--line); background: var(--surface); padding: .35rem .6rem; border-radius: 999px;
+    }
+    .switch { position: relative; width: 44px; height: 24px; display: inline-block; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; border-radius: 999px; background: var(--muted); transition: .25s; }
+    .slider::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: .25s; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    #theme-toggle:checked + label .slider { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    #theme-toggle:checked + label .slider::before { transform: translateX(20px); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 5rem 0 3rem; }
+    .hero h1 { font-size: clamp(2rem, 2.5vw + 1.6rem, 3.2rem); line-height: 1.08; margin: 0 0 1rem; }
+    .hero p { color: var(--text-muted); font-size: 1.1rem; }
+    .cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .7rem 1rem; border-radius: .9rem; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; font-weight: 700; letter-spacing: .2px; box-shadow: var(--shadow); }
+
+    /* ---------- Layout helpers ---------- */
+    section { padding: 3rem 0; }
+    section h2 { font-size: clamp(1.4rem, .8vw + 1rem, 2rem); margin: 0 0 1.2rem; }
+    .grid { display: grid; gap: 1rem; }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .grid.cols-3, .grid.cols-2, .grid.cols-4 { grid-template-columns: 1fr; } }
+
+    .kpi { display: grid; gap: .5rem; }
+    .kpi .num { font-weight: 800; font-size: 2rem; }
+
+    /* ---------- Footer ---------- */
+    footer { padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--line); }
+  </style>
+</head>
+
+<body>
+    
+   
+  <a class="skip" href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#contenu">Aller au contenu</a>
+
+  <!-- Theme toggle input must come before .page to let the sibling selector work, no JS required -->
+  <input id="theme-toggle" type="checkbox" hidden="">
+  
+  <div class="page">
+    <div class="topwrap">
+      <div class="topbar">
+        <div class="container">
+          <nav>
+            <div class="brand">
+              <span class="logo">₿</span>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#" aria-label="MoneBank Accueil">MoneBank</a>
+            </div>
+            <div class="navlinks">
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#concepts">Concepts</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#politique">Politique monétaire</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#banques">Système bancaire</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#marches">Marchés financiers</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#paiements">Paiements</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#cas">Études de cas</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#glossaire">Glossaire</a>
+              <a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/coverstisseur.html">coverstisseur taux d'echange</a>
+
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero container" id="contenu">
+      <span class="pill">Exploration et Decouverte </span>
+      <h1>Comprendre l’économie monétaire  &amp; bancaire , étape par étape</h1>
+      <p>Un parcours simple&nbsp;: de la monnaie et des prix, vers la politique monétaire, le rôle des banques, les marchés et les systèmes de paiement. Contenu adapté aux débutants et aux curieux.</p>
+      <a class="cta" href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#concepts">🚀 Commencer</a>
+    </header>
+
+    <main class="container">
+      <!-- SECTION: Concepts clés -->
+      <section id="concepts">
+        <h2>1) Concepts clés</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>Qu’est-ce que la monnaie&nbsp;?</h3>
+            <p>La monnaie peut être définie comme un actif universellement accepté en échange de biens et de services, ainsi que pour le règlement de dettes.
+                ​En d'autres termes, c'est un bien (qu'il soit physique comme un billet, ou numérique comme une monnaie virtuelle) que tout le monde est prêt à recevoir comme paiement. Cette acceptation générale est ce qui lui confère son pouvoir, car elle élimine le besoin de trouver un accord sur la valeur de chaque bien ou service lors d'un échange direct</p>
+          </article>
+          <article class="card">
+            <h3>Masse monétaire (agrégats)</h3>
+            <p>Les agrégats monétaires sont des indicateurs statistiques qui mesurent la quantité de monnaie en circulation dans une économie. Ils sont classés en fonction du degré de liquidité des actifs, c'est-à-dire de leur capacité à être rapidement et facilement convertis en liquidités (billets et pièces) pour régler des transactions.</p>
+            <ul>
+              <li><strong>M0</strong>&nbsp;: base monétaire (billets/pièces + réserves des banques à la banque centrale).</li>
+              <li><strong>M1</strong>&nbsp;: M0 + dépôts à vue (argent immédiatement disponible).</li>
+              <li><strong>M2</strong>&nbsp;: M1 + dépôts d’épargne à court terme.</li>
+              <li><strong>M3</strong>&nbsp;: M2 + instruments liquides (titres court terme, pensions, etc.).</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Inflation &amp; taux d’intérêt</h3>
+            <p>L'inflation est l'augmentation générale et durable des prix des biens et services dans une économie. En d'autres termes, votre argent perd de sa valeur car il vous permet d'acheter moins de choses qu'avant. Un taux d'inflation de 10 % signifie qu'un bien qui coûtait 100 FC l'année dernière coûte maintenant 110 FC.
+                ​Le taux d'intérêt est le coût de l'emprunt d'argent. Il s'agit du pourcentage qu'un emprunteur paie au prêteur pour l'utilisation de son argent.
+                ​Relation et Exemple en RDC
+                ​La Banque Centrale du Congo (BCC) utilise le taux d'intérêt comme un outil pour contrôler l'inflation.
+                ​Pour lutter contre l'inflation : Lorsque l'inflation est élevée, la BCC augmente son taux d'intérêt directeur. Cela rend l'emprunt plus cher pour les banques commerciales, qui à leur tour augmentent leurs propres taux d'intérêt. Les entreprises et les particuliers empruntent moins, dépensent moins, et la demande de biens diminue. Cette baisse de la demande aide à freiner la hausse des prix et donc à réduire l'inflation.
+                ​Pour stimuler l'économie : Si l'économie est au ralenti, la BCC peut baisser son taux d'intérêt directeur. Cela rend l'emprunt moins cher, encourage les investissements et les dépenses, et stimule l'activité économique.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Politique monétaire -->
+      <section id="politique">
+        <h2>2) Politique monétaire</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>Objectifs</h3>
+            <ul>
+              <li> ​Stabilité des prix : Lutter contre l'inflation pour protéger le pouvoir d'achat du franc congolais.</li>
+              <li> ​Stabilité financière et des paiements : Assurer la solidité du système bancaire et la fiabilité des transactions.</li>
+              <li> ​Soutien à la croissance économique : Dans la mesure où la stabilité est assurée, la BCC encourage l'activité et l'emploi.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Instruments</h3>
+            <ul>
+              <li>La Banque Centrale du Congo (BCC) met en œuvre la politique monétaire pour atteindre les objectifs suivants :</li>
+              <li>• ​Stabilité des prix : Lutter contre l'inflation pour protéger le pouvoir d'achat du franc congolais.</li>
+              <li>• ​Stabilité financière et des paiements : Assurer la solidité du système bancaire et la fiabilité des transactions.</li>
+              <li>• ​Soutien à la croissance économique : Dans la mesure où la stabilité est assurée, la BCC encourage l'activité et l'emploi.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Transmission</h3>
+            <ul>
+              <li>La transmission de la politique monétaire est la façon dont les décisions de la banque centrale se diffusent dans l'économie.
+                ​Ce processus a trois grands canaux :</li>
+              <li>Taux d'intérêt : La banque centrale change son taux directeur. Cela influence les taux d'intérêt des banques commerciales, ce qui rend le crédit plus ou moins cher pour les entreprises et les particuliers.</li>
+              <li>Crédit : La banque centrale peut agir sur la quantité de monnaie disponible pour les prêts. Cela limite ou facilite l'accès au crédit et donc la création monétaire.</li>
+              <li>Taux de change : L'action de la banque centrale peut modifier la valeur de la monnaie nationale. Un franc congolais (FC) plus fort rend les importations moins chères, et aide à réduire l'inflation.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Système bancaire -->
+      <section id="banques">
+        <h2>3) Système bancaire</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>Rôle des banques</h3>
+            <p>Intermédiaires financiers&nbsp;: elles collectent l’épargne, accordent des crédits, transforment les <em>échéances</em> (dépôts court terme → prêts long terme) et gèrent les risques.</p>
+          </article>
+          <article class="card">
+            <h3>Création monétaire</h3>
+            <p>Lorsqu’une banque accorde un prêt, elle <strong>crée un dépôt</strong> sur le compte de l’emprunteur&nbsp;: c’est de la monnaie scripturale. La banque centrale encadre ce processus via ses règles et son taux directeur.</p>
+          </article>
+          <article class="card">
+            <h3>Stabilité &amp; régulation</h3>
+            <p>Exigences de <em>capital</em> et de <em>liquidité</em> (ex&nbsp;: accords de Bâle), supervision prudentielle, filets de sécurité (assurance-dépôts, prêteur en dernier ressort).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Marchés financiers -->
+      <section id="marches">
+        <h2>4) Marchés financiers</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>Marché monétaire vs capital</h3>
+            <p><strong>Monétaire</strong>&nbsp;: financement à court terme (ex&nbsp;: bons du Trésor). <strong>Capital</strong>&nbsp;: financement à long terme (obligations, actions).</p>
+          </article>
+          <article class="card">
+            <h3>Taux interbancaires</h3>
+            <p>Prix auquel les banques se prêtent entre elles. Ces taux transmettent la politique monétaire au reste de l’économie.</p>
+          </article>
+          <article class="card">
+            <h3>Risque &amp; rendement</h3>
+            <p>Compromis fondamental&nbsp;: plus le rendement espéré est élevé, plus le risque porté est grand (crédit, taux, liquidité, change).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Systèmes de paiement -->
+      <section id="paiements">
+        <h2>5) Systèmes de paiement</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>Moyens de paiement</h3>
+            <p>Espèces, virements, chèques, cartes, <em>mobile money</em>, portefeuilles numériques.</p>
+          </article>
+          <article class="card">
+            <h3>Infrastructures</h3>
+            <p>RTGS (gros montants), systèmes de compensation (retail), commutateurs nationaux, normes d’interopérabilité.</p>
+          </article>
+          <article class="card">
+            <h3>Inclusion financière</h3>
+            <p>Accès aux services financiers pour tous&nbsp;: identité, coûts, réseaux, éducation financière.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Études de cas (à personnaliser) -->
+      <section id="cas">
+        <h2>6) Études de cas</h2>
+        <div class="grid cols-2">
+          <article class="card">
+            <h3>Exemple&nbsp;: choc d’inflation</h3>
+            <p><strong>Scénario</strong>&nbsp;: hausse rapide des prix. <strong>Analyse</strong>&nbsp;: impact sur pouvoir d’achat et coûts de financement. <strong>Réponse</strong>&nbsp;: relèvement du taux directeur, communication de la banque centrale.</p>
+          </article>
+          <article class="card">
+            <h3>Exemple&nbsp;: innovation de paiement</h3>
+            <p>Lancement d’un nouveau moyen de paiement (ex&nbsp;: mobile money interopérable) → effets sur inclusion financière, coûts de transaction et vitesse de circulation de la monnaie.</p>
+          </article>
+        </div>
+        <p style="color: var(--text-muted); margin-top: 1rem;">👉 <em>À personnaliser avec des données locales et des graphiques.</em></p>
+      </section>
+
+      <!-- SECTION: Glossaire & ressources -->
+      <section id="glossaire">
+        <h2>7) Glossaire &amp; ressources</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Glossaire</h3>
+            <ul>
+              <li><strong>Base monétaire</strong>&nbsp;: monnaie émise par la banque centrale.</li>
+              <li><strong>Crédit</strong>&nbsp;: prêt d’argent remboursable avec intérêt.</li>
+              <li><strong>Liquidité</strong>&nbsp;: capacité à payer rapidement sans perte.</li>
+              <li><strong>Stérilisation</strong>&nbsp;: action de la banque centrale neutralisant un choc de liquidité.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ressources</h3>
+            <ul>
+              <li>Rapports de la banque centrale (statistiques, politique monétaire).</li>
+              <li>Instituts statistiques nationaux (inflation, agrégats monétaires).</li>
+              <li>Manuels d’économie monétaire (cours universitaires).</li>
+            </ul>
+          </div>
+          <div class="card kpi">
+            <div class="num">7</div>
+            <div>sections structurées pour apprendre pas à pas.</div>
+            <div class="num">0</div>
+            <div>ligne de JavaScript&nbsp;: thème sombre 100% CSS </div>
+          </div>
+        </div>
+
+        <section class="liens-banques">
+            <h2>Liens vers les banques</h2>
+            <ul>
+              <li><a href="https://www.bceao.int/" target="_blank">BCEAO - Banque Centrale des États de l’Afrique de l’Ouest</a></li>
+              <li><a href="https://www.beac.int/" target="_blank">BEAC - Banque des États de l’Afrique Centrale</a></li>
+              <li><a href="https://www.bcc.cd/" target="_blank">Banque Centrale du Congo (BCC)</a></li>
+              <li><a href="https://www.banque-france.fr/" target="_blank">Banque de France</a></li>
+            </ul>
+          </section>
+
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="grid cols-3">
+          <div>
+            <div class="brand" style="margin-bottom: .5rem;">
+              <span class="logo">₿</span>
+              <strong>MoneBank</strong>
+            </div>
+            <p>Site pédagogique open‑source. Construisons-le ensemble, étape par étape.</p>
+          </div>
+          <div>
+            <strong>Plan</strong>
+            <ul>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#concepts">Concepts clés</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#politique">Politique monétaire</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#banques">Système bancaire</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#marches">Marchés financiers</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#paiements">Paiements</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#cas">Études de cas</a></li>
+              <li><a href="file:///C:/Users/Administrator/Documents/OUTIL%20PYTHON/bank.html#glossaire">Glossaire</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Prochaines étapes</strong>
+            <ol>
+              <li>Ajouter des exemples chiffrés simples.</li>
+              <li>Créer 1 graphique (inflation vs taux).</li>
+              <li>Personnaliser une étude de cas locale.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
